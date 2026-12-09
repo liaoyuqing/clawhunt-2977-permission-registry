@@ -1,0 +1,6 @@
+$ python -m pytest tests/test_ac5_authz.py -q -s
+..ac5 machine: {"no_permission": 403, "sensitive_without_stepup": 403, "sensitive_with_stepup": 200, "healthz": 200}
+..
+4 passed in 2.42s
+[exit_code=0 expected=0 match=True]
+

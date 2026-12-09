@@ -1,0 +1,10 @@
+$ python -m pytest tests/test_ac4_readme.py -q -s
+ac4 machine: {"header": ["code", "名称", "是否敏感"], "rows": 36, "codes_equal_registry": true, "sensitive_flags_ok": true}
+....
+4 passed in 0.38s
+[exit_code=0 expected=0 match=True]
+
+$ python scripts/gen_readme_table.py --check
+readme_table.ok rows=36
+[exit_code=0 expected=0 match=True]
+

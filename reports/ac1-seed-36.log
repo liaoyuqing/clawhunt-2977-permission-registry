@@ -1,0 +1,7 @@
+$ python -m pytest tests/test_ac1_seed.py -q -s
+ac1 machine: {"seed_cli_exit": 0, "count": 36, "regex_all_match": true, "sensitive_count": 4}
+............ac1 machine: sensitive_codes=['crm.contact.read_sensitive', 'crm.export', 'iam.role.assign', 'sys.config.manage'] invalid_samples_rejected=8
+.
+13 passed in 5.23s
+[exit_code=0 expected=0 match=True]
+

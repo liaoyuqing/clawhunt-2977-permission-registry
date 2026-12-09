@@ -1,0 +1,19 @@
+$ python -m pytest tests/test_ac2_lint.py -q -s
+.permission lint: routes=30 protected=25 whitelisted=4 violations=1
+  GET /api/demo/undeclared  [missing_permission_declaration]
+RESULT: FAIL
+ac2 machine: {"exit_code": 1, "stdout_has_route": true, "stdout_has_method": true}
+.permission lint: routes=30 protected=25 whitelisted=4 violations=1
+  GET /api/demo/undeclared  [missing_permission_declaration]
+RESULT: FAIL
+ac2 machine: dynamic_route_listed=True violations=[('GET', '/api/demo/undeclared')]
+..
+4 passed in 5.02s
+[exit_code=0 expected=0 match=True]
+
+$ python -m app.permissions.lint    # env PERMISSION_LINT_SELFTEST=1
+permission lint: routes=30 protected=25 whitelisted=4 violations=1
+  GET /api/demo/undeclared  [missing_permission_declaration]
+RESULT: FAIL
+[exit_code=1 expected=1 match=True]
+

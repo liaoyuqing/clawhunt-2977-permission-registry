@@ -1,0 +1,5 @@
+$ python -m pytest -q
+..............................                                           [100%]
+30 passed in 12.32s
+[exit_code=0 expected=0 match=True]
+

@@ -1,0 +1,23 @@
+$ python -m pytest tests/test_ac3_drift.py -q -s
+ac3 machine warning_line='permission registry drift: code=iam.legacy.purge exists in DB but is not declared in code registry; record kept as-is (not deleted)'
+ac3 machine: {"db_only": ["iam.legacy.purge"], "warning_contains_code": true, "row_kept": true, "total_after_check": 37}
+...demo.step=seed-36 inserted=36 total=36
+demo.step=insert-db-only-code code=iam.legacy.purge
+demo.step=call-startup-hook app.main._startup_registry_check()
+WARNING app.permissions.drift permission registry drift: code=iam.legacy.purge exists in DB but is not declared in code registry; record kept as-is (not deleted)
+WARNING app.startup permission registry drift detected: db_only=['iam.legacy.purge'] code_only=[] auto_inserted=[]
+ac3 machine: {"hook": "app.main._startup_registry_check", "code": "iam.legacy.purge", "row_kept": true, "total_after": 37, "expected_total": 37}
+ac3 machine: startup_hook_warning=True
+.
+4 passed in 2.37s
+[exit_code=0 expected=0 match=True]
+
+$ python scripts/demo_drift_startup.py
+demo.step=seed-36 inserted=36 total=36
+demo.step=insert-db-only-code code=iam.legacy.purge
+demo.step=call-startup-hook app.main._startup_registry_check()
+WARNING app.permissions.drift permission registry drift: code=iam.legacy.purge exists in DB but is not declared in code registry; record kept as-is (not deleted)
+WARNING app.startup permission registry drift detected: db_only=['iam.legacy.purge'] code_only=[] auto_inserted=[]
+ac3 machine: {"hook": "app.main._startup_registry_check", "code": "iam.legacy.purge", "row_kept": true, "total_after": 37, "expected_total": 37}
+[exit_code=0 expected=0 match=True]
+
